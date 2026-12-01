@@ -10,7 +10,7 @@ builder.Services.AddControllersWithViews();
 builder.Configuration.AddJsonFile(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "GitSecrets.json"), optional: true);
 string? connectionString = builder.Configuration.GetConnectionString("TechStore") ?? builder.Configuration.GetConnectionString("DefaultConnection")!;
 
-builder.Services.AddDbContext<TechStoreDbContext>(options => options.UseMySQL(connectionString));
+builder.Services.AddDbContext<TechStoreDbContext>(options => options.UseNpgsql(connectionString));
 
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<IProductService, ProductService>();
