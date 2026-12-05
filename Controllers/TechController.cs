@@ -15,6 +15,7 @@ namespace TechStoreAPI.Controllers
         }
 
         [HttpGet("Tech/GetProduct/{productID}")]
+        [HttpHead("Tech/GetProduct/{productID}")]
         public async Task <IActionResult> GetProduct(int productID)
         {
             JsonDocument jsonDocument = await productService.GetProductJsonByIDAsync(productID);
@@ -22,6 +23,7 @@ namespace TechStoreAPI.Controllers
         }
 
         [HttpGet]
+        [HttpHead]
         public async Task<IActionResult> GetAllProducts()
         {
             JsonDocument jsonDocument = await productService.GetAllProductsJsonAsync();
